@@ -1,0 +1,404 @@
+.section {
+  display: grid;
+  min-height: 100dvh;
+  align-items: center;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(0, 200, 255, 0.08), transparent 18rem),
+    linear-gradient(180deg, #f7fbfd 0%, #ffffff 100%);
+  color: #06111d;
+  padding: 3rem 1.25rem;
+}
+
+.inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 48rem;
+  margin: 0 auto 1.4rem;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: #007fa8;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.55rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.header p {
+  max-width: 40rem;
+  margin: 0.8rem auto 0;
+  color: rgba(6, 17, 29, 0.66);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.schedulerCard {
+  display: grid;
+  gap: 0.8rem;
+  border: 1px solid rgba(6, 17, 29, 0.08);
+  border-radius: 1.35rem;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.8rem;
+  box-shadow:
+    0 24px 70px rgba(6, 17, 29, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+}
+
+.calendarPanel,
+.form {
+  border: 1px solid rgba(6, 17, 29, 0.08);
+  border-radius: 1rem;
+  background: #ffffff;
+  padding: 0.9rem;
+}
+
+.panelTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.panelTopline span {
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.panelTopline small {
+  color: rgba(6, 17, 29, 0.48);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.calendarHeader {
+  display: grid;
+  grid-template-columns: 2.35rem 1fr 2.35rem;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.7rem;
+}
+
+.calendarHeader strong {
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.monthButton,
+.dayButton,
+.timeButton,
+.submitButton {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.monthButton {
+  display: grid;
+  height: 2.35rem;
+  place-items: center;
+  border: 1px solid rgba(6, 17, 29, 0.1);
+  border-radius: 999px;
+  background: #f2f8fb;
+  color: #06111d;
+  font-size: 1.65rem;
+  line-height: 1;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.monthButton:hover {
+  border-color: rgba(0, 126, 168, 0.34);
+  background: #e7f6fb;
+  transform: translateY(-1px);
+}
+
+.weekdays,
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.28rem;
+}
+
+.weekdays {
+  margin-bottom: 0.4rem;
+  color: rgba(6, 17, 29, 0.54);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dayButton {
+  aspect-ratio: 1;
+  border-radius: 0.62rem;
+  background: #f4f9fb;
+  color: #06111d;
+  font-size: 0.88rem;
+  font-weight: 800;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.dayButton:hover:not(:disabled) {
+  background: rgba(0, 200, 255, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 126, 168, 0.12);
+  transform: translateY(-2px);
+}
+
+.dayButton:disabled {
+  color: rgba(6, 17, 29, 0.24);
+  cursor: not-allowed;
+  background: #f7f7f7;
+}
+
+.outsideMonth {
+  opacity: 0.4;
+}
+
+.today {
+  box-shadow: inset 0 0 0 1px rgba(0, 126, 168, 0.42);
+}
+
+.selectedDay,
+.selectedDay:hover:not(:disabled) {
+  background: linear-gradient(135deg, #00c8ff, #3aa8ff);
+  color: #021019;
+}
+
+.timePanel {
+  margin-top: 0.9rem;
+}
+
+.timePanel > span {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.timesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.timeButton {
+  min-height: 2.35rem;
+  border-radius: 999px;
+  background: #f4f9fb;
+  color: #06111d;
+  font-size: 0.88rem;
+  font-weight: 800;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.timeButton:hover:not(:disabled) {
+  background: rgba(0, 200, 255, 0.16);
+  box-shadow: 0 8px 18px rgba(0, 126, 168, 0.12);
+  transform: translateY(-1px);
+}
+
+.timeButton:disabled {
+  color: rgba(6, 17, 29, 0.32);
+  cursor: not-allowed;
+}
+
+.selectedTime,
+.selectedTime:hover:not(:disabled) {
+  background: #06111d;
+  color: #ffffff;
+}
+
+.form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.formRow {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form label span {
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.form input,
+.form select {
+  min-height: 2.75rem;
+  width: 100%;
+  border: 1px solid rgba(6, 17, 29, 0.12);
+  border-radius: 0.78rem;
+  background: #f7fbfd;
+  color: #06111d;
+  font: inherit;
+  padding: 0 0.82rem;
+  outline: none;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.form input:hover,
+.form select:hover {
+  background: #ffffff;
+  border-color: rgba(0, 126, 168, 0.28);
+}
+
+.form input:focus,
+.form select:focus {
+  background: #ffffff;
+  border-color: rgba(0, 126, 168, 0.5);
+  box-shadow: 0 0 0 3px rgba(0, 200, 255, 0.14);
+}
+
+.form small,
+.error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.summary {
+  display: grid;
+  gap: 0.25rem;
+  border: 1px solid rgba(0, 126, 168, 0.12);
+  border-radius: 0.9rem;
+  background: #eef8fb;
+  padding: 0.8rem;
+}
+
+.summary span {
+  color: rgba(6, 17, 29, 0.58);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.summary strong {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.submitButton {
+  min-height: 3rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00c8ff, #3aa8ff);
+  color: #021019;
+  font-weight: 900;
+  box-shadow: 0 16px 36px rgba(0, 126, 168, 0.22);
+  transition:
+    box-shadow 180ms ease,
+    filter 180ms ease,
+    transform 180ms ease;
+}
+
+.submitButton:hover {
+  filter: brightness(1.04) saturate(1.08);
+  box-shadow: 0 20px 44px rgba(0, 126, 168, 0.32);
+  transform: translateY(-2px);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 760ms ease,
+    transform 760ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.isVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 760px) {
+  .formRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding: 2.5rem 2rem;
+  }
+
+  .schedulerCard {
+    grid-template-columns: minmax(0, 0.95fr) minmax(25rem, 1.05fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .section {
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 900px) {
+  .header {
+    margin-bottom: 1rem;
+  }
+
+  .header h2 {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+  }
+
+  .header p {
+    margin-top: 0.6rem;
+  }
+
+  .calendarPanel,
+  .form {
+    padding: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .dayButton,
+  .monthButton,
+  .timeButton,
+  .submitButton,
+  .form input,
+  .form select {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

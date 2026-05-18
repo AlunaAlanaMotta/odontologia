@@ -1,0 +1,243 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  background: #f6fbfd;
+  color: #06111d;
+  padding: 5rem 1.25rem 6rem;
+}
+
+.inner {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+
+.header {
+  max-width: 52rem;
+  margin-bottom: 2.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.85rem;
+  color: #007fa8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.header h2 {
+  margin: 0;
+  color: #06111d;
+  font-size: clamp(2.1rem, 8vw, 4.25rem);
+  line-height: 1;
+  font-weight: 900;
+}
+
+.header p {
+  max-width: 42rem;
+  margin: 1rem 0 0;
+  color: rgba(6, 17, 29, 0.66);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  min-height: 22rem;
+  border: 1px solid rgba(6, 17, 29, 0.08);
+  border-radius: 1.35rem;
+  background: #dcecf1;
+  box-shadow: 0 22px 56px rgba(6, 17, 29, 0.12);
+  isolation: isolate;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.cardImage {
+  object-fit: cover;
+  transform: scale(1.01);
+  transition:
+    transform 620ms ease,
+    filter 260ms ease;
+}
+
+.cardShade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 18, 0) 30%, rgba(3, 10, 18, 0.58) 100%);
+  opacity: 1;
+  transition:
+    opacity 260ms ease,
+    background 260ms ease;
+}
+
+.cardContent {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  min-height: 9.5rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem;
+  color: #ffffff;
+}
+
+.cardLabel {
+  display: inline-flex;
+  width: fit-content;
+  margin-bottom: 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(2, 8, 14, 0.34);
+  padding: 0.38rem 0.65rem;
+  color: #9cecff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  transition:
+    background 260ms ease,
+    border-color 260ms ease;
+}
+
+.card h3 {
+  max-width: 14rem;
+  margin: 0;
+  text-wrap: balance;
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  line-height: 1.04;
+  text-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.card p {
+  max-width: 19rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  opacity: 0;
+  max-height: 0;
+  transform: translateY(0.85rem);
+  overflow: hidden;
+  transition:
+    opacity 240ms ease,
+    max-height 260ms ease,
+    margin 260ms ease,
+    transform 260ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-8px);
+  border-color: rgba(0, 137, 190, 0.26);
+  box-shadow:
+    0 30px 80px rgba(6, 17, 29, 0.18),
+    0 0 0 1px rgba(0, 200, 255, 0.12);
+}
+
+.card:hover .cardImage,
+.card:focus-within .cardImage {
+  filter: saturate(1.08) contrast(1.04) brightness(0.82);
+  transform: scale(1.08);
+}
+
+.card:hover .cardShade,
+.card:focus-within .cardShade {
+  background:
+    linear-gradient(180deg, rgba(3, 10, 18, 0.1) 0%, rgba(3, 10, 18, 0.5) 38%, rgba(3, 10, 18, 0.94) 100%);
+}
+
+.card:hover .cardLabel,
+.card:focus-within .cardLabel {
+  border-color: rgba(0, 200, 255, 0.42);
+  background: rgba(0, 91, 128, 0.38);
+}
+
+.card:hover p,
+.card:focus-within p {
+  max-height: 8rem;
+  margin-top: 0.9rem;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 760ms ease,
+    transform 760ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.isVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .cardShade {
+    background:
+      linear-gradient(180deg, rgba(3, 10, 18, 0.08) 0%, rgba(3, 10, 18, 0.48) 42%, rgba(3, 10, 18, 0.9) 100%);
+  }
+
+  .card p {
+    max-height: 8rem;
+    margin-top: 0.85rem;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 680px) {
+  .section {
+    padding: 6rem 2rem 7rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-inline: 2.5rem;
+  }
+
+  .header {
+    margin-bottom: 2.75rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .card,
+  .cardImage,
+  .cardShade,
+  .cardLabel,
+  .card p {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
